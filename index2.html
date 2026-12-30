@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Box Pa' Ya | Compras Concierge de USA a Colombia y LatAm</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700;800&display=swap');
+
+:root {
+--bg-cream: #FAF7F2;
+--navy: #0F1B2B;
+--coral: #FF5330;
+--yellow: #FFC72C;
+--teal: #00A896;
+--border-width: 3px;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+background-color: var(--bg-cream);
+color: var(--navy);
+overflow-x: hidden;
+border: var(--border-width) solid var(--navy);
+min-height: 100vh;
+}
+
+/* Navigation Bar */
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 16px 4%;
+border-bottom: var(--border-width) solid var(--navy);
+background: #ffffff;
+position: sticky;
+top: 0;
+z-index: 100;
+}
+
+.logo-container {
+display: flex;
+align-items: center;
+}
+
+/* Inline SVG Logo Styling */
+.brand-logo-svg {
+display: block;
+height: 52px;
+width: auto;
+cursor: pointer;
+transition: transform 0.2s ease;
+}
+
+.brand-logo-svg:hover {
+transform: scale(1.03);
+}
+
+nav {
+display: flex;
+gap: 28px;
+align-items: center;
+}
+
+nav a {
+text-decoration: none;
+color: var(--navy);
+font-weight: 700;
+font-size: 15px;
+transition: color 0.2s;
+}
+
+nav a:hover {
+color: var(--coral);
+}
+
+.cta-nav {
+background: var(--coral);
+color: white;
+border: var(--border-width) solid var(--navy);
+padding: 10px 22px;
+font-weight: 800;
+font-size: 15px;
+border-radius: 10px;
+cursor: pointer;
+box-shadow: 4px 4px 0 var(--navy);
+transition: all 0.15s ease;
+text-decoration: none;
+}
+
+.cta-nav:hover {
+transform: translate(-2px, -2px);
+box-shadow: 6px 6px 0 var(--navy);
+}
+
+.cta-nav:active {
+transform: translate(2px, 2px);
+box-shadow: 2px 2px 0 var(--navy);
+}
+
+/* Hero Section */
+.hero {
+display: grid;
+grid-template-columns: 1.1fr 0.9fr;
+gap: 40px;
+padding: 70px 4% 60px 4%;
+max-width: 1400px;
+margin: 0 auto;
+align-items: center;
+}
+
+.hero-content {
+display: flex;
+flex-direction: column;
+gap: 24px;
+}
+
+.badges-row {
+display: flex;
+flex-wrap: wrap;
+gap: 12px;
+}
+
+.badge {
+background: var(--yellow);
+color: var(--navy);
+border: var(--border-width) solid var(--navy);
+padding: 6px 14px;
+font-weight: 800;
+font-size: 13px;
+border-radius: 50px;
+box-shadow: 2px 2px 0 var(--navy);
+text-transform: uppercase;
+}
+
+.badge.coral {
+background: var(--coral);
+color: white;
+}
+
+.badge.teal {
+background: var(--teal);
+color: white;
+}
+
+.hero h1 {
+font-family: 'Space Grotesk', sans-serif;
+font-size: 56px;
+font-weight: 800;
+line-height: 1.1;
+text-transform: uppercase;
+letter-spacing: -1px;
+}
+
+.hero h1 span.coral-text {
+color: var(--coral);
+}
+
+.hero p {
+font-size: 18px;
+line-height: 1.6;
+color: rgba(15, 27, 43, 0.85);
+font-weight: 500;
+max-width: 540px;
+}
+
+.hero-buttons {
+display: flex;
+gap: 16px;
+flex-wrap: wrap;
+margin-top: 10px;
+}
+
+.btn-primary {
+background: var(--coral);
+color: white;
+font-family: 'Space Grotesk', sans-serif;
+font-size: 18px;
+font-weight: 800;
+padding: 16px 32px;
+border: var(--border-width) solid var(--navy);
+border-radius: 12px;
+box-shadow: 5px 5px 0 var(--navy);
+cursor: pointer;
+transition: all 0.15s;
+text-decoration: none;
+display: inline-flex;
+align-items: center;
+gap: 10px;
+}
+
+.btn-primary:hover {
+transform: translate(-3px, -3px);
+box-shadow: 8px 8px 0 var(--navy);
+}
+
+.btn-primary:active {
+transform: translate(2px, 2px);
+box-shadow: 3px 3px 0 var(--navy);
+}
+
+.btn-secondary {
+background: var(--teal);
+color: white;
+font-family: 'Space Grotesk', sans-serif;
+font-size: 18px;
+font-weight: 800;
+padding: 16px 32px;
+border: var(--border-width) solid var(--navy);
+border-radius: 12px;
+box-shadow: 5px 5px 0 var(--navy);
+cursor: pointer;
+transition: all 0.15s;
+text-decoration: none;
+display: inline-flex;
+align-items: center;
+gap: 10px;
+}
+
+.btn-secondary:hover {
+transform: translate(-3px, -3px);
+box-shadow: 8px 8px 0 var(--navy);
+}
+
+.hero-illustration {
+display: flex;
+justify-content: center;
+align-items: center;
+position: relative;
+}
+
+.box-card-art {
+background: #ffffff;
+border: var(--border-width) solid var(--navy);
+border-radius: 24px;
+padding: 40px;
+box-shadow: 10px 10px 0 var(--navy);
+width: 100%;
+max-width: 480px;
+text-align: center;
+position: relative;
+}
+
+.box-icon-main {
+font-size: 90px;
+animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+0%, 100% { transform: translateY(0px) rotate(0deg); }
+50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.store-stickers {
+display: flex;
+justify-content: center;
+gap: 8px;
+flex-wrap: wrap;
+margin-top: 15px;
+}
+
+.store-tag {
+background: #fff;
+border: 2px solid var(--navy);
+border-radius: 6px;
+padding: 4px 10px;
+font-size: 11px;
+font-weight: 700;
+display: flex;
+align-items: center;
+gap: 4px;
+}
+
+/* Banner Ribbon */
+.ribbon {
+background: var(--yellow);
+border-top: var(--border-width) solid var(--navy);
+border-bottom: var(--border-width) solid var(--navy);
+display: flex;
+overflow: hidden;
+white-space: nowrap;
+padding: 16px 0;
+}
+
+.ribbon-track {
+display: flex;
+animation: marquee 25s linear infinite;
+}
+
+.ribbon-item {
+display: inline-flex;
+align-items: center;
+font-family: 'Space Grotesk', sans-serif;
+font-weight: 800;
+font-size: 18px;
+color: var(--navy);
+text-transform: uppercase;
+padding: 0 25px;
+}
+
+.ribbon-item span {
+color: var(--coral);
+margin-right: 12px;
+}
+
+@keyframes marquee {
+0% { transform: translateX(0%); }
+100% { transform: translateX(-50%); }
+}
+
+/* How It Works Section */
+.how-it-works {
+padding: 80px 4%;
+max-width: 1400px;
+margin: 0 auto;
+text-align: center;
+}
+
+.section-tag {
+background: var(--yellow);
+color: var(--navy);
+border: var(--border-width) solid var(--navy);
+padding: 6px 18px;
+font-weight: 800;
+font-size: 14px;
+border-radius: 50px;
+display: inline-block;
+margin-bottom: 16px;
+text-transform: uppercase;
+box-shadow: 2px 2px 0 var(--navy);
+}
+
+.how-it-works h2 {
+font-family: 'Space Grotesk', sans-serif;
+font-size: 42px;
+font-weight: 800;
+margin-bottom: 40px;
+text-transform: uppercase;
+}
+
+.steps-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+gap: 30px;
+margin-top: 20px;
+}
+
+.step-card {
+background: white;
+border: var(--border-width) solid var(--navy);
+border-radius: 20px;
+padding: 40px 30px;
+text-align: left;
+position: relative;
+box-shadow: 8px 8px 0 var(--navy);
+transition: transform 0.2s;
+}
+
+.step-card:hover {
+transform: translate(-4px, -4px);
+box-shadow: 12px 12px 0 var(--navy);
+}
+
+.step-card.yellow { background: var(--yellow); }
+.step-card.coral { background: var(--coral); color: white; }
+.step-card.teal { background: var(--teal); color: white; }
+
+.step-number {
+font-family: 'Space Grotesk', sans-serif;
+font-size: 16px;
+font-weight: 800;
+background: #ffffff;
+color: var(--navy);
+border: var(--border-width) solid var(--navy);
+padding: 6px 14px;
+border-radius: 30px;
+display: inline-block;
+margin-bottom: 24px;
+box-shadow: 3px 3px 0 var(--navy);
+text-transform: uppercase;
+}
+
+.step-card h3 {
+font-family: 'Space Grotesk', sans-serif;
+font-size: 24px;
+font-weight: 800;
+margin-bottom: 12px;
+text-transform: uppercase;
+}
+
+.step-card p {
+font-size: 16px;
+line-height: 1.5;
+font-weight: 500;
+opacity: 0.95;
+}
+
+.step-icon {
+font-size: 44px;
+margin-bottom: 18px;
+}
+
+/* Footer */
+footer {
+background: var(--navy);
+color: white;
+padding: 40px 4%;
+border-top: var(--border-width) solid var(--navy);
+text-align: center;
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 16px;
+}
+
+footer p {
+font-size: 14px;
+opacity: 0.8;
+}
+
+@media (max-width: 900px) {
+.hero {
+grid-template-columns: 1fr;
+text-align: center;
+padding: 40px 4%;
+}
+.hero-content {
+align-items: center;
+}
+.hero h1 {
+font-size: 40px;
+}
+nav {
+display: none;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo-container">
+<!-- Exact Custom Geometric 'BOX PA' YA' Logo SVG -->
+<svg class="brand-logo-svg" viewBox="0 0 240 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Outer Background Block Structure / Base -->
+<rect x="5" y="5" width="230" height="90" rx="10" fill="#0F1B2B" stroke="#0F1B2B" stroke-width="4"/>
+
+<!-- TOP LINE: "B O X" -->
+<!-- B -->
+<path d="M15 15 H48 V28 H38 V36 H48 V49 H15 Z" fill="#FFC72C"/>
+<rect x="25" y="22" width="12" height="6" fill="#0F1B2B"/>
+<rect x="25" y="38" width="12" height="6" fill="#0F1B2B"/>
+<!-- O -->
+<path d="M54 15 H88 V49 H54 Z" fill="#FFC72C"/>
+<rect x="64" y="22" width="14" height="20" rx="4" fill="#0F1B2B"/>
+<!-- X -->
+<path d="M94 15 H108 L114 26 L120 15 H134 L123 32 L134 49 H120 L114 38 L108 49 H94 L105 32 Z" fill="#FFC72C"/>
+<!-- Tiny Paper Airplane Detail near X -->
+<path d="M124 22 L136 17 L129 27 L126 23 Z" fill="#FF5330"/>
+
+<!-- BOTTOM LINE: "P A ' Y A" -->
+<!-- P -->
+<path d="M15 54 H42 V74 H25 V88 H15 Z" fill="#FFC72C"/>
+<rect x="25" y="60" width="11" height="8" fill="#0F1B2B"/>
+<!-- A -->
+<path d="M48 54 H76 V88 H65 V74 H59 V88 H48 Z" fill="#FFC72C"/>
+<circle cx="62" cy="65" r="3.5" fill="#0F1B2B"/>
+<!-- Apostrophe ' -->
+<path d="M79 54 L85 54 L83 67 L79 67 Z" fill="#FF5330"/>
+<!-- Y -->
+<path d="M89 54 H101 L106 68 L111 54 H123 L113 74 V88 H103 V74 Z" fill="#FFC72C"/>
+<!-- A -->
+<path d="M128 54 H156 V88 H145 V74 H139 V88 H128 Z" fill="#FFC72C"/>
+<circle cx="142" cy="65" r="3.5" fill="#0F1B2B"/>
+
+<!-- Interlocking structural geometric bars -->
+<rect x="162" y="15" width="63" height="34" rx="6" fill="#FF5330"/>
+<path d="M174 24 L198 18 L210 32 L182 36 Z" fill="#FAF7F2"/>
+<rect x="162" y="54" width="63" height="34" rx="6" fill="#00A896"/>
+<polygon points="175,71 185,63 205,73 195,81" fill="#FFC72C"/>
+</svg>
+</div>
+<nav>
+<a href="#how">Cómo Funciona</a>
+<a href="#tiendas">Tiendas</a>
+<a href="#precios">Precios</a>
+<a href="#faqs">Preguntas Frecuentes</a>
+<a href="#rastreo">Rastrear Envío</a>
+<a href="#cotizar" class="cta-nav">Cotizar Pedido</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<div class="badges-row">
+<div class="badge">★ 100% CONCIERGE</div>
+<div class="badge coral">✈ ENVÍO RÁPIDO</div>
+<div class="badge teal">DE USA A TU CASA</div>
+</div>
+<h1>¡TUS FAVORITOS DE USA, <br><span class="coral-text">DIRECTO PA' YA!</span></h1>
+<p>Compras y envíos concierge de Trader Joe's, Target, Amazon, Sephora y más directo a Colombia y LatAm. Dinos qué quieres, nosotros lo compramos y te lo enviamos sin enredos.</p>
+<div class="hero-buttons">
+<a href="#cotizar" class="btn-primary">¡Empezar a Comprar! →</a>
+<a href="#tiendas" class="btn-secondary">Ver Tiendas Populares</a>
+</div>
+</div>
+<div class="hero-illustration">
+<div class="box-card-art">
+<div class="box-graphic">
+<div class="box-icon-main">📦✈</div>
+</div>
+<h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 800; margin-bottom: 8px;">TU CAJA ESTÁ LISTA</h3>
+<p style="font-size: 14px; color: var(--navy); font-weight: 600; opacity: 0.8; margin-bottom: 16px;">Consiguiendo tus goodies de:</p>
+<div class="store-stickers">
+<div class="store-tag">🛒 Trader Joe's</div>
+<div class="store-tag" style="background: #FFE6E6; border-color: #CC0000;">🎯 Target</div>
+<div class="store-tag" style="background: #FFF3CD;">📦 Amazon</div>
+<div class="store-tag" style="background: #E2F0D9;">💄 Sephora</div>
+<div class="store-tag" style="background: #D9E1F2;">🍫 Snacks & Treats</div>
+</div>
+</div>
+</div>
+</section>
+
+<div class="ribbon">
+<div class="ribbon-track">
+<div class="ribbon-item"><span>★</span> COMPRAMOS POR TI EN:</div>
+<div class="ribbon-item"><span>🎯</span> TARGET</div>
+<div class="ribbon-item"><span>🍪</span> TRADER JOE'S</div>
+<div class="ribbon-item"><span>📦</span> AMAZON</div>
+<div class="ribbon-item"><span>💄</span> SEPHORA</div>
+<div class="ribbon-item"><span>🛒</span> COSTCO</div>
+<div class="ribbon-item"><span>🛍️</span> WALMART</div>
+<!-- Duplicate for loop -->
+<div class="ribbon-item"><span>★</span> COMPRAMOS POR TI EN:</div>
+<div class="ribbon-item"><span>🎯</span> TARGET</div>
+<div class="ribbon-item"><span>🍪</span> TRADER JOE'S</div>
+<div class="ribbon-item"><span>📦</span> AMAZON</div>
+<div class="ribbon-item"><span>💄</span> SEPHORA</div>
+<div class="ribbon-item"><span>🛒</span> COSTCO</div>
+<div class="ribbon-item"><span>🛍️</span> WALMART</div>
+</div>
+</div>
+
+<section class="how-it-works" id="how">
+<div class="section-tag">PROCESO RÁPIDO</div>
+<h2>¿CÓMO FUNCIONA?</h2>
+<div class="steps-grid">
+<div class="step-card yellow">
+<div class="step-number">PASO 1</div>
+<div class="step-icon">📱</div>
+<h3>1. Envíanos tu lista</h3>
+<p>Dinos qué goodies o artículos quieres de Target, Trader Joe's o cualquier tienda en EE. UU.</p>
+</div>
+<div class="step-card coral">
+<div class="step-number" style="background: var(--yellow); color: var(--navy);">PASO 2</div>
+<div class="step-icon">💰</div>
+<h3>2. Cotizamos y Compramos</h3>
+<p>Te damos un precio único todo incluido (compra, impuestos y envío). Pagas y nosotros nos encargamos de todo.</p>
+</div>
+<div class="step-card teal">
+<div class="step-number" style="background: var(--yellow); color: var(--navy);">PASO 3</div>
+<div class="step-icon">✈🏡</div>
+<h3>3. Recibe en tu puerta</h3>
+<p>Tu caja viaja de manera rápida y segura directo a tu dirección en Colombia y Latinoamérica.</p>
+</div>
+</div>
+</section>
+
+<footer>
+<svg class="brand-logo-svg" style="height: 44px; margin-bottom: 12px;" viewBox="0 0 240 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="5" y="5" width="230" height="90" rx="10" fill="#0F1B2B" stroke="#0F1B2B" stroke-width="4"/>
+<path d="M15 15 H48 V28 H38 V36 H48 V49 H15 Z" fill="#FFC72C"/>
+<rect x="25" y="22" width="12" height="6" fill="#0F1B2B"/>
+<rect x="25" y="38" width="12" height="6" fill="#0F1B2B"/>
+<path d="M54 15 H88 V49 H54 Z" fill="#FFC72C"/>
+<rect x="64" y="22" width="14" height="20" rx="4" fill="#0F1B2B"/>
+<path d="M94 15 H108 L114 26 L120 15 H134 L123 32 L134 49 H120 L114 38 L108 49 H94 L105 32 Z" fill="#FFC72C"/>
+<path d="M124 22 L136 17 L129 27 L126 23 Z" fill="#FF5330"/>
+<path d="M15 54 H42 V74 H25 V88 H15 Z" fill="#FFC72C"/>
+<rect x="25" y="60" width="11" height="8" fill="#0F1B2B"/>
+<path d="M48 54 H76 V88 H65 V74 H59 V88 H48 Z" fill="#FFC72C"/>
+<circle cx="62" cy="65" r="3.5" fill="#0F1B2B"/>
+<path d="M79 54 L85 54 L83 67 L79 67 Z" fill="#FF5330"/>
+<path d="M89 54 H101 L106 68 L111 54 H123 L113 74 V88 H103 V74 Z" fill="#FFC72C"/>
+<path d="M128 54 H156 V88 H145 V74 H139 V88 H128 Z" fill="#FFC72C"/>
+<circle cx="142" cy="65" r="3.5" fill="#0F1B2B"/>
+<rect x="162" y="15" width="63" height="34" rx="6" fill="#FF5330"/>
+<path d="M174 24 L198 18 L210 32 L182 36 Z" fill="#FAF7F2"/>
+<rect x="162" y="54" width="63" height="34" rx="6" fill="#00A896"/>
+<polygon points="175,71 185,63 205,73 195,81" fill="#FFC72C"/>
+</svg>
+<p>© 2026 Box Pa' Ya. Todos los derechos reservados. Compras concierge de USA a Colombia y Latinoamérica.</p>
+</footer>
+
+</body>
+</html>
